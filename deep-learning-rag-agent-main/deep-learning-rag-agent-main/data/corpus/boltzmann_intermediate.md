@@ -1,0 +1,27 @@
+# Boltzmann Machines
+
+## Energy-Based Modeling
+
+Boltzmann Machines are a class of stochastic neural networks designed to learn probability distributions over input data. Unlike deterministic neural networks, which produce the same output for a given input, Boltzmann Machines incorporate randomness in their units, allowing them to model uncertainty and complex data distributions more effectively. They belong to the family of energy-based models, where each possible configuration of visible and hidden units is assigned a scalar value called energy. This energy determines how likely a particular configuration is. In general, lower-energy states correspond to more probable configurations, while higher-energy states are less likely to occur.
+
+The learning process in a Boltzmann Machine involves adjusting the network’s weights and biases so that observed training data is assigned lower energy than unobserved or unlikely patterns. In this way, the model gradually learns the statistical structure of the data. The network consists of visible units, which represent the observed input data, and hidden units, which capture dependencies and interactions between input features. Through training, the hidden units learn internal representations that help explain the patterns present in the visible data.
+
+Boltzmann Machines are important because they provide a probabilistic framework for learning and generating data. However, training full Boltzmann Machines is computationally expensive because it requires evaluating many possible network states. This limitation led to the development of simplified forms such as Restricted Boltzmann Machines, which are easier to train and became useful in early deep learning systems for feature extraction, dimensionality reduction, and unsupervised pretraining.
+
+
+## Hidden and Visible Units
+
+Boltzmann Machines are composed of two main types of units: visible units and hidden units. The visible units represent the observed input data, meaning they correspond directly to the features or variables present in the training examples. For instance, in an image dataset, the visible units may represent pixel values. Hidden units, on the other hand, are not directly observed. Their role is to capture underlying patterns, dependencies, and interactions among the visible variables. By learning these hidden relationships, the network can form richer internal representations of the data.
+
+A key characteristic of Boltzmann Machines is that the connections between units are symmetric. This means that if one unit influences another, the reverse influence also exists with the same weight. Unlike feedforward neural networks, where information moves in one direction, Boltzmann Machines allow mutual interactions among connected units. This symmetric structure helps the model represent complex probability distributions and capture intricate relationships in the input data. Because of these capabilities, Boltzmann Machines are useful for unsupervised learning, feature discovery, and modeling uncertainty.
+
+However, training full Boltzmann Machines is computationally very expensive. The reason is that learning requires considering many possible configurations of both visible and hidden units in order to estimate probabilities and update weights correctly. As the number of units increases, the number of possible states grows exponentially, making exact computation impractical for large networks. This challenge limits the scalability of full Boltzmann Machines and is one reason why simplified versions, such as Restricted Boltzmann Machines, became more widely used in practice.
+
+
+## Restricted Boltzmann Machines (RBM)
+
+Restricted Boltzmann Machines, or RBMs, are a simplified form of Boltzmann Machines designed to make learning more practical and computationally efficient. In a full Boltzmann Machine, units within the same layer can connect to one another, which creates a very complex network structure and makes training expensive. RBMs simplify this architecture by removing all connections between units in the same layer. As a result, visible units are connected only to hidden units, and hidden units are connected only to visible units. There are no visible-to-visible or hidden-to-hidden connections. This restriction makes the network much easier to train while still allowing it to learn useful representations of the input data.
+
+The visible layer represents the observed input data, while the hidden layer learns latent features that capture important patterns and dependencies. Because of the restricted structure, the conditional probabilities of hidden units given visible units, and vice versa, can be computed more efficiently. This enables training methods such as Contrastive Divergence to be used, which significantly reduces the cost of learning. RBMs became especially important in the early development of deep learning because they could be stacked together to form deeper models such as Deep Belief Networks. In such architectures, each RBM learns increasingly abstract representations from the output of the previous layer.
+
+RBMs are commonly used for feature learning, dimensionality reduction, collaborative filtering, and unsupervised pretraining. Their ability to discover hidden structure in data makes them valuable in situations where labeled data is limited or when meaningful compressed representations are needed for downstream machine learning tasks.
